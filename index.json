@@ -1,0 +1,227 @@
+{
+  "count": 13,
+  "updated_at": "2026-09-19T07:10:14Z",
+  "categories": [
+    "工具",
+    "娱乐",
+    "管理",
+    "功能",
+    "社交",
+    "图像",
+    "网络",
+    "其他"
+  ],
+  "plugins": [
+    {
+      "name": "状态信息",
+      "version": "1.0.2",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，通过'/atinfo' 获取当前机器人的在线时间、群聊/私聊收发消息数",
+      "pypi": "axtbot-plugin-atinfo",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-atinfo/",
+      "official": true,
+      "category": "工具",
+      "tags": [
+        "状态"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-atinfo",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-atinfo",
+      "updated_at": "2026-08-11T05:14:47Z"
+    },
+    {
+      "name": "答案之书",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，通过'/ask' 得到你想要的答案！",
+      "pypi": "axtbot-plugin-cyberbook",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-cyberbook/",
+      "official": true,
+      "category": "娱乐",
+      "tags": [
+        "答案之书"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-cyberbook",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-cyberbook",
+      "updated_at": "2026-08-07T16:23:23Z"
+    },
+    {
+      "name": "今日热榜",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，通过'/hotlist'获取今天所发生的事！",
+      "pypi": "axtbot-plugin-hotlist",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-hotlist/",
+      "official": true,
+      "category": "工具",
+      "tags": [
+        "热榜"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-hotlist",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-hotlist",
+      "updated_at": "2026-08-09T04:35:05Z"
+    },
+    {
+      "name": "帮助菜单",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，通过`/help`提供帮助菜单",
+      "pypi": "axtbot-plugin-help",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-help/",
+      "official": true,
+      "category": "工具",
+      "tags": [
+        "帮助"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-help",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-help",
+      "updated_at": "2026-08-12T04:11:17Z"
+    },
+    {
+      "name": "插件商店通知",
+      "version": "1.2.2",
+      "author": "Shanshui2024",
+      "description": "【AI插件】该插件接收插件商店 Webhook，推送审核消息到指定 QQ 群，支持按钮审批",
+      "pypi": "axtbot-plugin-store-notify",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-store-notify/",
+      "official": false,
+      "category": "管理",
+      "tags": [
+        "插件",
+        "通知"
+      ],
+      "homepage": "https://github.com/Shanshui2024/axtbot-plugin-store-notify",
+      "repo": "https://github.com/Shanshui2024/axtbot-plugin-store-notify",
+      "updated_at": "2026-09-19T07:10:14Z"
+    },
+    {
+      "name": "Certd通知服务",
+      "version": "1.0.1",
+      "author": "Shanshui2024",
+      "description": "【AI插件】该插件接收 Certd 自定义 webhook 推送，把证书通知转发到指定 QQ 群",
+      "pypi": "axtbot-plugin-certd",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-certd/",
+      "official": false,
+      "category": "工具",
+      "tags": [
+        "Certd",
+        "通知"
+      ],
+      "homepage": "https://github.com/Shanshui2024/axtbot-plugin-certd",
+      "repo": "https://github.com/Shanshui2024/axtbot-plugin-certd",
+      "updated_at": "2026-08-15T12:16:37Z"
+    },
+    {
+      "name": "今日人品",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，通过'/jrrp' 查询今日的人品！\nemm....这只是娱乐的...对吧...",
+      "pypi": "axtbot-plugin-jrrp",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-jrrp/",
+      "official": true,
+      "category": "娱乐",
+      "tags": [
+        "今日人品"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-jrrp",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-jrrp",
+      "updated_at": "2026-08-24T10:10:03Z"
+    },
+    {
+      "name": "网络信息查询",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，用于获取网络信息、IP信息、域名Whois等",
+      "pypi": "axtbot-plugin-network",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-network/",
+      "official": true,
+      "category": "网络",
+      "tags": [
+        "网络"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-network",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-network",
+      "updated_at": "2026-08-25T14:26:42Z"
+    },
+    {
+      "name": "Steam信息查询",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，通过 '/steam' 查询Steam用户数据",
+      "pypi": "axtbot-plugin-steam",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-steam/",
+      "official": true,
+      "category": "工具",
+      "tags": [
+        "Steam"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-steam",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-steam",
+      "updated_at": "2026-08-26T14:59:17Z"
+    },
+    {
+      "name": "报错反馈",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，通过hook相关按钮回调实现报错反馈",
+      "pypi": "axtbot-plugin-feedback",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-feedback/",
+      "official": true,
+      "category": "工具",
+      "tags": [
+        "反馈"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-feedback",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-feedback",
+      "updated_at": "2026-08-26T14:59:55Z"
+    },
+    {
+      "name": "表情包生成器",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，可通过'/meme'生成表情包！",
+      "pypi": "axtbot-plugin-meme",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-meme/",
+      "official": true,
+      "category": "娱乐",
+      "tags": [
+        "表情",
+        "摸"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-meme",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-meme",
+      "updated_at": "2026-08-30T12:16:25Z"
+    },
+    {
+      "name": "MC查询器",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件为官方插件包之一，通过Uapis提供多种服务",
+      "pypi": "axtbot-plugin-minecraft",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-minecraft/",
+      "official": true,
+      "category": "工具",
+      "tags": [
+        "Minecraft"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-minecraft",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-minecraft",
+      "updated_at": "2026-08-30T12:16:40Z"
+    },
+    {
+      "name": "重开模拟器",
+      "version": "1.0.0",
+      "author": "AxT-Team",
+      "description": "该插件官方插件包之一，通过'/remake'开启你的重开人生",
+      "pypi": "axtbot-plugin-remake",
+      "pypi_url": "https://pypi.org/project/axtbot-plugin-remake/",
+      "official": true,
+      "category": "娱乐",
+      "tags": [
+        "重开"
+      ],
+      "homepage": "https://github.com/AxT-Team/axtbot-plugin-remake",
+      "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-remake",
+      "updated_at": "2026-08-30T12:55:48Z"
+    }
+  ]
+}

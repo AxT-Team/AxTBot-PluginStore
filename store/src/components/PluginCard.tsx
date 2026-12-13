@@ -1,32 +1,19 @@
-import { BadgeCheck, Box, ExternalLink, Github, Package } from "lucide-react";
-import type { PluginEntry } from "../types/plugin";
+import { BadgeCheck, Box, ExternalLink, Github } from "lucide-react";
+import type { PluginMeta } from "../types/plugin";
 import { Badge } from "@/components/ui/badge";
 
 const GITHUB_USER_URL = "https://github.com";
 
 interface PluginCardProps {
-  entry: PluginEntry;
+  meta: PluginMeta;
 }
 
-export function PluginCard({ entry }: PluginCardProps) {
-  if (entry.failed || !entry.meta) {
-    return (
-      <div className="glass-surface flex min-h-48 flex-col items-center justify-center gap-2 rounded-xl px-6 py-8 text-center">
-        <Package className="size-8 text-muted-foreground" />
-        <p className="text-sm text-muted-foreground">
-          该插件元数据加载失败，请稍后重试
-        </p>
-      </div>
-    );
-  }
-
-  const { meta } = entry;
+export function PluginCard({ meta }: PluginCardProps) {
   const authorUrl = `${GITHUB_USER_URL}/${meta.author}`;
   const repoUrl = meta.repo ?? authorUrl;
 
   return (
     <div className="glass-surface group relative flex flex-col gap-4 rounded-xl p-6 transition-all duration-200 hover:-translate-y-1 hover:border-ring/50">
-      {/* Header: name + version + official */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -53,12 +40,10 @@ export function PluginCard({ entry }: PluginCardProps) {
         </div>
       </div>
 
-      {/* Description */}
       <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
         {meta.description}
       </p>
 
-      {/* Tags */}
       {meta.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {meta.tags.slice(0, 6).map((tag) => (
@@ -72,7 +57,6 @@ export function PluginCard({ entry }: PluginCardProps) {
         </div>
       )}
 
-      {/* Footer: author / repo / pypi */}
       <div className="mt-auto flex items-center justify-between border-t pt-4">
         <a
           href={authorUrl}

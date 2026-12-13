@@ -1,39 +1,40 @@
 #!/usr/bin/env python3
-"""把新合并的插件元数据追加到 assess/index.json。
-
-用法：PYPI_NAME=<pypi名> python3 update_index.py
-前置：assess/<PYPI_NAME>.json 已存在
-"""
 import datetime
 import json
 import os
+import sys
 
-index_path = "assess/index.json"
+index_path = "index.json"
 pypi_name = os.environ.get("PYPI_NAME", "")
+new_version = os.environ.get("NEW_VERSION", "")
 if not pypi_name:
-    print("PYPI_NAME 未设置", file=__import__("sys").stderr)
-    __import__("sys").exit(1)
+    print("PYPI_NAME 未设置", file=sys.stderr)
+    sys.exit(1)
+if not new_version:
+    print("NEW_VERSION 未设置", file=sys.stderr)
+    sys.exit(1)
 
-meta_path = f"assess/{pypi_name}.json"
 try:
     index = json.load(open(index_path, encoding="utf-8"))
-except Exception:
-    index = {"count": 0, "updated_at": "", "categories": [], "plugins": []}
-meta = json.load(open(meta_path, encoding="utf-8"))
+except Exception as exc:
+    print(f"无法解析 index.json: {exc}", file=sys.stderr)
+    sys.exit(1)
 
-file_name = meta_path.split("/")[-1]
-if not any(p.get("file") == file_name for p in index["plugins"]):
-    index["plugins"].append({"file": file_name})
+now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+found = False
+for plugin in index.get("plugins", []):
+    if plugin.get("pypi") == pypi_name:
+        plugin["version"] = new_version
+        plugin["updated_at"] = now
+        found = True
+        break
 
-for cat in [meta.get("category", "其他")]:
-    if cat not in index["categories"]:
-        index["categories"].append(cat)
+if not found:
+    print(f"索引中未找到 {pypi_name}", file=sys.stderr)
+    sys.exit(1)
 
-index["count"] = len(index["plugins"])
-index["updated_at"] = datetime.datetime.now(datetime.timezone.utc).strftime(
-    "%Y-%m-%dT%H:%M:%SZ"
-)
-
+index["updated_at"] = now
 with open(index_path, "w", encoding="utf-8") as f:
     json.dump(index, f, ensure_ascii=False, indent=2)
-print(json.dumps(index, ensure_ascii=False, indent=2))
+    f.write("\n")
+print(f"已将 {pypi_name} 更新到 {new_version}")

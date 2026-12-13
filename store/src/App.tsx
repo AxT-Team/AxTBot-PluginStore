@@ -21,18 +21,17 @@ function App() {
 
   const filteredPlugins = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return plugins.filter((entry) => {
-      if (entry.failed || !entry.meta) return true;
-      if (activeCategory && entry.meta.category !== activeCategory) {
+    return plugins.filter((meta) => {
+      if (activeCategory && meta.category !== activeCategory) {
         return false;
       }
       if (!q) return true;
       const haystack = [
-        entry.meta.name,
-        entry.meta.description,
-        entry.meta.author,
-        entry.meta.pypi,
-        ...entry.meta.tags,
+        meta.name,
+        meta.description,
+        meta.author,
+        meta.pypi,
+        ...meta.tags,
       ]
         .join(" ")
         .toLowerCase();
@@ -111,8 +110,8 @@ function App() {
 
           {state === "success" && filteredPlugins.length > 0 && (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredPlugins.map((entry) => (
-                <PluginCard key={entry.file} entry={entry} />
+              {filteredPlugins.map((meta) => (
+                <PluginCard key={meta.pypi} meta={meta} />
               ))}
             </div>
           )}

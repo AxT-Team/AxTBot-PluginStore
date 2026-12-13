@@ -1,0 +1,54 @@
+[project]
+name = "axtbot-plugin-remake"
+version = "1.0.0"
+description = "官方插件包之一，通过'/remake'开启你的重开人生"
+authors = [
+    {name = "AxT-Team", email = "shanshui@shanshui.site"},
+]
+dependencies = ["datetime"]
+requires-python = ">=3.11"
+readme = "README.md"
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.build]
+includes = ["src"]
+
+[tool.pdm.dev-dependencies]
+dev = [
+    "black>=24.4.2",
+    "isort>=5.13.2",
+]
+
+[tool.pdm.scripts]
+format = { composite = ["isort . ","black . "] }
+test = "python -c 'print(\">>> Just \\\"pytest -W ignore -s\\\" when you complete your testsuite\")'"
+
+[tool.black]
+line-length = 90
+target-version = ["py39", "py310", "py311", "py312"]
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 90
+length_sort = true
+skip_gitignore = true
+force_sort_within_sections = true
+extra_standard_library = ["typing_extensions"]
+
+[tool.pyright]
+pythonVersion = "3.9"
+pythonPlatform = "All"
+typeCheckingMode = "basic"
+
+plugin_dirs = ["."]
+builtin_plugins = []
+
+[project.entry-points."axtbot.plugins"]
+example = "axtbot_plugin_remake:__meta__"

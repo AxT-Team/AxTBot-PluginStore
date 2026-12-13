@@ -1,0 +1,106 @@
+name: pr-validate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - index.json
+      - plugins/**
+      - store/**
+      - .github/scripts/validate_index.py
+      - .github/scripts/detect_index_changes.py
+      - .github/scripts/parse_meta.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate-index:
+    name: 校验索引结构与 __meta__
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 校验 index.json
+        run: python3 .github/scripts/validate_index.py
+
+      - name: 识别变更条目
+        run: |
+          git show origin/${{ github.base_ref }}:index.json > base_index.json
+          python3 .github/scripts/detect_index_changes.py base_index.json
+
+      - name: 校验变更条目的 __meta__
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          COUNT=$(jq 'length' changed_index.json)
+          if [ "$COUNT" -eq 0 ]; then
+            echo "索引结构已校验，无新增或变更的插件条目"
+            exit 0
+          fi
+          for entry in $(jq -c '.[]' changed_index.json); do
+            PYPI=$(echo "$entry" | jq -r '.pypi')
+            REPO=$(echo "$entry" | jq -r '.repo')
+            echo "===== 校验 ${PYPI} ====="
+            SEARCH_ROOT="plugins/${PYPI}"
+            if [ ! -d "${SEARCH_ROOT}/src" ]; then
+              if [ -z "$REPO" ]; then
+                echo "::warning::${PYPI} 未填写 repo 且本地无源码，跳过 __meta__ 校验"
+                continue
+              fi
+              rm -rf plugin_repo
+              git clone --depth 1 "$REPO" plugin_repo >/dev/null 2>&1 || {
+                echo "::error::${PYPI}: 克隆仓库失败 ${REPO}"
+                exit 1
+              }
+              SEARCH_ROOT="plugin_repo"
+            else
+              echo "使用本仓库源码 ${SEARCH_ROOT}"
+            fi
+            PYPI_UNDER=$(echo "$PYPI" | tr '-' '_')
+            PLUGIN_DIR=$(find "$SEARCH_ROOT" -type d -regex ".*/src/${PYPI_UNDER}$" | head -n1 || true)
+            if [ -z "$PLUGIN_DIR" ]; then
+              PLUGIN_DIR=$(find "$SEARCH_ROOT" -type d -regex '.*/src/axtbot_plugin_[^/]+$' | head -n1 || true)
+            fi
+            if [ -z "$PLUGIN_DIR" ] || [ ! -f "$PLUGIN_DIR/__init__.py" ]; then
+              echo "::error::${PYPI}: 找不到插件源码目录 src/.../__init__.py"
+              exit 1
+            fi
+            if ! python3 .github/scripts/parse_meta.py "$PLUGIN_DIR/__init__.py" >/dev/null 2>&1; then
+              echo "::error::${PYPI}: 未找到 __meta__"
+              exit 1
+            fi
+            VER=$(jq -r '.version // empty' meta.json)
+            IDX_VER=$(jq -r --arg p "$PYPI" '.plugins[] | select(.pypi==$p) | .version' index.json)
+            if [ -n "$VER" ] && [ -n "$IDX_VER" ] && [ "$VER" != "$IDX_VER" ]; then
+              echo "::warning::${PYPI}: __meta__ 版本 ${VER} 与索引版本 ${IDX_VER} 不一致（以 PyPI 为准）"
+            fi
+            rm -f meta.json
+          done
+
+  build-store:
+    name: 构建网站
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: store/package-lock.json
+      - name: 安装依赖并构建
+        run: |
+          cd store
+          npm ci
+          npm run build

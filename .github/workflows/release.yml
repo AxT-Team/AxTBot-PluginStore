@@ -1,0 +1,60 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "*-v*"
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    name: 发布插件到 PyPI
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+
+      - name: 解析 tag
+        id: tag
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          SLUG="${TAG%-v*}"
+          VERSION="${TAG##*-v}"
+          DIR="plugins/axtbot-plugin-${SLUG}"
+          if [ ! -d "$DIR" ]; then
+            echo "::error::找不到插件目录 ${DIR}（tag: ${TAG}）"
+            exit 1
+          fi
+          echo "slug=${SLUG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "dir=${DIR}" >> "$GITHUB_OUTPUT"
+
+      - name: 安装 PDM
+        uses: pdm-project/setup-pdm@v4
+        with:
+          python-version: "3.11"
+
+      - name: 校验 pyproject 版本
+        working-directory: ${{ steps.tag.outputs.dir }}
+        run: |
+          PYPROJECT_VER=$(python3 -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "$PYPROJECT_VER" != "${{ steps.tag.outputs.version }}" ]; then
+            echo "::error::pyproject.toml 版本 ${PYPROJECT_VER} 与 tag 版本 ${{ steps.tag.outputs.version }} 不一致"
+            exit 1
+          fi
+
+      - name: 发布到 PyPI
+        working-directory: ${{ steps.tag.outputs.dir }}
+        run: pdm publish --no-build-isolation
+
+      - name: 上传 GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          DIR: ${{ steps.tag.outputs.dir }}
+        run: |
+          gh release create "$TAG" --title "$TAG" --generate-notes
+          echo "已发布 ${TAG}，源码目录 ${DIR}"

@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { buildIssueUrl } from "../services/dataSource";
+import { buildEntryJson, buildPrUrl } from "../services/dataSource";
 import { cn } from "@/lib/utils";
 
 interface SubmitDialogProps {
@@ -73,8 +73,8 @@ export function SubmitDialog({
     }
   }, [open]);
 
-  const handleSubmit = () => {
-    const url = buildIssueUrl({
+  const handleSubmit = async () => {
+    const form = {
       name: name.trim(),
       pypi: pypi.trim(),
       owner: owner.trim(),
@@ -82,13 +82,20 @@ export function SubmitDialog({
       category: category.trim(),
       tags: tags.join(", "),
       description: description.trim(),
-    });
+    };
+    const entryJson = buildEntryJson(form);
+    const prUrl = buildPrUrl();
     try {
-      localStorage.setItem("axtbot:lastIssueUrl", url);
+      await navigator.clipboard.writeText(entryJson);
+    } catch {
+      window.prompt("请复制以下元数据，粘贴到 index.json 的 plugins 数组：", entryJson);
+    }
+    try {
+      localStorage.setItem("axtbot:lastPrUrl", prUrl);
     } catch {
       // ignore storage errors
     }
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(prUrl, "_blank", "noopener,noreferrer");
     onOpenChange(false);
   };
 
@@ -116,7 +123,7 @@ export function SubmitDialog({
         <DialogHeader className="border-b px-6 pb-4 pt-6">
           <DialogTitle>提交插件</DialogTitle>
           <DialogDescription>
-            填写插件信息后，将跳转到 GitHub Issue 页面完成最终提交。
+            填写后自动复制元数据，跳转到 index.json 编辑页；粘贴到 plugins 数组并发起 PR 即可。
           </DialogDescription>
         </DialogHeader>
 
@@ -252,9 +259,9 @@ export function SubmitDialog({
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             取消
           </Button>
-          <Button onClick={handleSubmit} disabled={!canSubmit}>
+          <Button onClick={() => void handleSubmit()} disabled={!canSubmit}>
             <ExternalLink className="size-4" />
-            前往 GitHub 提交
+            复制并发起 PR
           </Button>
         </DialogFooter>
       </DialogContent>

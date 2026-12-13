@@ -1,7 +1,6 @@
 # ============================================================
-# 每日插件版本检查：拉取所有已录入插件的 PyPI 最新版本，
-# 存在新版本时复用与 plugin-submission.yml 相同的验证逻辑重新验证，
-# 验证通过后更新 assess 元数据并推送。
+# 每日插件版本检查：拉取索引中所有插件的 PyPI 最新版本，
+# 存在新版本时重新验证 __meta__，通过后更新根 index.json 并推送。
 # ============================================================
 
 name: update-plugin-versions
@@ -62,20 +61,26 @@ jobs:
               continue
             fi
 
-            # 克隆插件仓库（与提交流程一致）
-            git clone --depth 1 "${REPO}.git" plugin_repo 2>&1 | tail -3
-            if [ ! -d plugin_repo ]; then
-              echo "[skip] ${PYPI}: 克隆仓库失败"
-              jq --arg p "$PYPI" --arg c "$CUR" --arg l "$LATEST" --arg r "克隆仓库失败" \
-                '. += [{pypi:$p, current:$c, latest:$l, reason:$r}]' failed.json > tmp_failed.json && mv tmp_failed.json failed.json
-              continue
+            # 优先使用本仓库 plugins/ 源码，第三方插件回退到克隆仓库
+            SEARCH_ROOT="plugins/${PYPI}"
+            if [ ! -d "${SEARCH_ROOT}/src" ]; then
+              git clone --depth 1 "${REPO}.git" plugin_repo 2>&1 | tail -3
+              if [ ! -d plugin_repo ]; then
+                echo "[skip] ${PYPI}: 克隆仓库失败"
+                jq --arg p "$PYPI" --arg c "$CUR" --arg l "$LATEST" --arg r "克隆仓库失败" \
+                  '. += [{pypi:$p, current:$c, latest:$l, reason:$r}]' failed.json > tmp_failed.json && mv tmp_failed.json failed.json
+                continue
+              fi
+              SEARCH_ROOT="plugin_repo"
+            else
+              echo "[local] ${PYPI}: 使用本仓库源码 ${SEARCH_ROOT}"
             fi
 
             # 定位插件源码目录
             PYPI_UNDER=$(echo "$PYPI" | tr '-' '_')
-            PLUGIN_DIR=$(find plugin_repo -type d -regex ".*/src/${PYPI_UNDER}\$" | head -n1 || true)
+            PLUGIN_DIR=$(find "$SEARCH_ROOT" -type d -regex ".*/src/${PYPI_UNDER}\$" | head -n1 || true)
             if [ -z "$PLUGIN_DIR" ]; then
-              PLUGIN_DIR=$(find plugin_repo -type d -regex '.*/src/axtbot_plugin_[^/]+$' | head -n1 || true)
+              PLUGIN_DIR=$(find "$SEARCH_ROOT" -type d -regex '.*/src/axtbot_plugin_[^/]+$' | head -n1 || true)
             fi
             if [ -z "$PLUGIN_DIR" ] || [ ! -f "$PLUGIN_DIR/__init__.py" ]; then
               echo "[skip] ${PYPI}: 找不到 src/.../__init__.py"
@@ -101,7 +106,8 @@ jobs:
             # 克隆 AxTBot 主仓库并验证加载
             rm -rf axtbot
             git clone --depth 1 https://github.com/AxT-Team/AxTBot.git axtbot 2>&1 | tail -3
-            REL_DIR="${PLUGIN_DIR#plugin_repo/}"
+            PKG_NAME="${PLUGIN_DIR##*/}"
+            REL_DIR="src/${PKG_NAME}"
             mkdir -p "axtbot/$(dirname "$REL_DIR")"
             cp -r "$PLUGIN_DIR" "axtbot/$REL_DIR"
             cd axtbot
@@ -126,23 +132,14 @@ jobs:
               continue
             fi
 
-            # 构造表单并合成新元数据
-            PYPI_NAME="$PYPI" python3 .github/scripts/build_form_for_update.py
-            python3 .github/scripts/build_metadata.py
-            if [ ! -f axtbot-plugin-tmp.json ]; then
-              echo "[skip] ${PYPI}: 合成元数据失败"
-              jq --arg p "$PYPI" --arg c "$CUR" --arg l "$LATEST" --arg r "合成元数据失败" \
+            # 更新单一索引中的版本号（以 PyPI 最新版为准）
+            PYPI_NAME="$PYPI" NEW_VERSION="$LATEST" python3 .github/scripts/update_index.py || {
+              echo "[skip] ${PYPI}: 更新索引失败"
+              jq --arg p "$PYPI" --arg c "$CUR" --arg l "$LATEST" --arg r "更新索引失败" \
                 '. += [{pypi:$p, current:$c, latest:$l, reason:$r}]' failed.json > tmp_failed.json && mv tmp_failed.json failed.json
-              rm -rf plugin_repo axtbot meta.json form.json
+              rm -rf plugin_repo axtbot meta.json
               continue
-            fi
-
-            # 版本号以 PyPI 最新版为准
-            jq --arg v "$LATEST" '.version = $v' axtbot-plugin-tmp.json > tmp.json \
-              && mv tmp.json axtbot-plugin-tmp.json
-
-            cp axtbot-plugin-tmp.json "assess/${PYPI}.json"
-            PYPI_NAME="$PYPI" python3 .github/scripts/update_index.py >/dev/null 2>&1 || true
+            }
             echo "[ok] ${PYPI} 已更新到 ${LATEST}"
             jq --arg p "$PYPI" --arg v "$LATEST" \
               '. += [{pypi:$p, version:$v}]' updated.json > tmp_updated.json && mv tmp_updated.json updated.json
@@ -158,8 +155,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assess/
-          git diff --cached --quiet || git commit -m "chore(assess): 自动更新插件版本"
+          git add index.json
+          git diff --cached --quiet || git commit -m "chore(index): 自动更新插件版本"
           git push
 
       - name: 推送版本检查结果到 Webhook
