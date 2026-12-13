@@ -46,14 +46,14 @@ jobs:
             exit 1
           fi
 
-      - name: 发布到 PyPI
+      - name: 构建包
         working-directory: ${{ steps.tag.outputs.dir }}
-        run: |
-          pdm publish -v || {
-            echo "::error::pdm publish 失败，PDM debug log："
-            cat "$HOME/.local/state/pdm/log/"*publish*.log 2>/dev/null || true
-            exit 1
-          }
+        run: pdm build
+
+      - name: 发布到 PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: ${{ steps.tag.outputs.dir }}/dist
 
       - name: 上传 GitHub Release
         env:
