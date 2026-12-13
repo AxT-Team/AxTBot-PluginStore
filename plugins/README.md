@@ -19,6 +19,6 @@ axtbot-plugin-atinfo/
 git tag atinfo-v1.0.3 && git push origin atinfo-v1.0.3
 ```
 
-`release.yml` 会从 tag 拆出插件目录与版本号，只对 `plugins/axtbot-plugin-atinfo/` 执行 `pdm publish`，并上传 GitHub Release。
+`release.yml` 会从 tag 拆出插件目录与版本号，只对 `plugins/axtbot-plugin-atinfo/` 构建并用 PyPI 官方 action 发布，同时上传 GitHub Release。
 
-> 迁移 PyPI trusted publisher 时，需要将 13 个包各自的受信任发布者指向本仓库的 `release.yml`。
+> 迁移 PyPI trusted publisher 时，需要将这里每个包的受信任发布者指向本仓库的 `release.yml`（仓库 `AxTBot-PluginStore`，工作流 `release.yml`，Environment 留空）。
