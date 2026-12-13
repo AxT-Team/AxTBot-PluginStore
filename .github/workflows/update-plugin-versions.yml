@@ -25,6 +25,12 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: 设置 Python 版本
+        uses: actions/setup-python@v5
+        with:
+          # 固定到 3.12：coincurve 目前没有 cp314 wheel，Python 3.14 会退化到源码构建并失败
+          python-version: "3.12"
+
       - name: 安装依赖
         run: |
           sudo apt-get update -qq
@@ -117,7 +123,7 @@ jobs:
             if ! python3 -c 'import subprocess,sys,tomllib; deps=tomllib.load(open("pyproject.toml","rb"))["project"]["dependencies"]; subprocess.check_call([sys.executable,"-m","pip","install","--quiet",*deps])'; then
               echo "[skip] ${PYPI}: AxTBot 依赖安装失败"
               jq --arg p "$PYPI" --arg c "$CUR" --arg l "$LATEST" --arg r "AxTBot 依赖安装失败" \
-                '. += [{pypi:$p, current:$c, latest:$l, reason:$r}]' failed.json > tmp_failed.json && mv tmp_failed.json failed.json
+                '. += [{pypi:$p, current:$c, latest:$l, reason:$r}]' ../failed.json > ../tmp_failed.json && mv ../tmp_failed.json ../failed.json
               cd ..
               rm -rf plugin_repo axtbot meta.json form.json
               continue
