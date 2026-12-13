@@ -48,7 +48,7 @@ jobs:
 
       - name: 发布到 PyPI
         working-directory: ${{ steps.tag.outputs.dir }}
-        run: pdm publish --no-build-isolation
+        run: pdm publish
 
       - name: 上传 GitHub Release
         env:
