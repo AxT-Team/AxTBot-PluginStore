@@ -17,6 +17,10 @@ os.environ.setdefault("APPID", "00000000000000000000000000000000")
 os.environ.setdefault("FRAMEWORK_APPID", os.environ.get("APPID", ""))
 os.environ.setdefault("BOT_SECRET", "00000000000000000000000000000000")
 os.environ.setdefault("FRAMEWORK_BOT_SECRET", os.environ.get("BOT_SECRET", ""))
+# 官方插件在导入时会读取自身配置；这里给出占位值，避免仅因配置缺失而误判加载失败。
+os.environ.setdefault("UAPI_KEY", "00000000000000000000000000000000")
+os.environ.setdefault("FEEDBACK_GROUP_OPENID", "000000000")
+os.environ.setdefault("STATIC_URL", "https://example.invalid/")
 
 pkg = os.environ.get("PKG", "")
 ok = False
