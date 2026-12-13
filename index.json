@@ -1,6 +1,6 @@
 {
   "count": 13,
-  "updated_at": "2026-09-19T07:10:14Z",
+  "updated_at": "2026-12-13T08:27:30Z",
   "categories": [
     "工具",
     "娱乐",
@@ -62,7 +62,7 @@
     },
     {
       "name": "帮助菜单",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "author": "AxT-Team",
       "description": "该插件为官方插件包之一，通过`/help`提供帮助菜单",
       "pypi": "axtbot-plugin-help",
@@ -74,7 +74,7 @@
       ],
       "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-help",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-help",
-      "updated_at": "2026-08-12T04:11:17Z"
+      "updated_at": "2026-12-13T08:27:30Z"
     },
     {
       "name": "插件商店通知",
