@@ -24,7 +24,7 @@
       "tags": [
         "状态"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-atinfo",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-atinfo",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-atinfo",
       "updated_at": "2026-08-11T05:14:47Z"
     },
@@ -40,7 +40,7 @@
       "tags": [
         "答案之书"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-cyberbook",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-cyberbook",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-cyberbook",
       "updated_at": "2026-08-07T16:23:23Z"
     },
@@ -56,7 +56,7 @@
       "tags": [
         "热榜"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-hotlist",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-hotlist",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-hotlist",
       "updated_at": "2026-08-09T04:35:05Z"
     },
@@ -72,7 +72,7 @@
       "tags": [
         "帮助"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-help",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-help",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-help",
       "updated_at": "2026-08-12T04:11:17Z"
     },
@@ -122,7 +122,7 @@
       "tags": [
         "今日人品"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-jrrp",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-jrrp",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-jrrp",
       "updated_at": "2026-08-24T10:10:03Z"
     },
@@ -138,7 +138,7 @@
       "tags": [
         "网络"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-network",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-network",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-network",
       "updated_at": "2026-08-25T14:26:42Z"
     },
@@ -154,7 +154,7 @@
       "tags": [
         "Steam"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-steam",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-steam",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-steam",
       "updated_at": "2026-08-26T14:59:17Z"
     },
@@ -170,7 +170,7 @@
       "tags": [
         "反馈"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-feedback",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-feedback",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-feedback",
       "updated_at": "2026-08-26T14:59:55Z"
     },
@@ -187,7 +187,7 @@
         "表情",
         "摸"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-meme",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-meme",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-meme",
       "updated_at": "2026-08-30T12:16:25Z"
     },
@@ -203,7 +203,7 @@
       "tags": [
         "Minecraft"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-minecraft",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-minecraft",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-minecraft",
       "updated_at": "2026-08-30T12:16:40Z"
     },
@@ -219,7 +219,7 @@
       "tags": [
         "重开"
       ],
-      "homepage": "https://github.com/AxT-Team/axtbot-plugin-remake",
+      "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-remake",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-remake",
       "updated_at": "2026-08-30T12:55:48Z"
     }

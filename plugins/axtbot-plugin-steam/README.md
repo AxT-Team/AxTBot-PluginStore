@@ -42,7 +42,7 @@ _✨ 官方插件包之一，通过`/steam`查询Steam用户信息 ✨_
 <summary>使用源码安装</summary>
 在项目的插件目录下，打开命令行，输入以下内容
 ```bash
-git clone https://github.com/AxT-Team/axtbot-plugin-steam
+git clone https://github.com/AxT-Team/AxTBot-PluginStore && cd AxTBot-PluginStore/plugins/axtbot-plugin-steam
 ```
 
 把src中的文件夹拷贝至插件目录下

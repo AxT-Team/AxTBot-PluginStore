@@ -37,7 +37,7 @@ _✨ 官方插件包之一，通过'/remake'开启你的重开人生 ✨_
 <summary>使用源码安装</summary>
 在项目的插件目录下，打开命令行，输入以下内容
 ```bash
-git clone https://github.com/AxT-Team/axtbot-plugin-remake
+git clone https://github.com/AxT-Team/AxTBot-PluginStore && cd AxTBot-PluginStore/plugins/axtbot-plugin-remake
 ```
 
 把本文件夹拷贝至插件目录下即可。

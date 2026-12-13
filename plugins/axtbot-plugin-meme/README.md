@@ -43,7 +43,7 @@ _✨ 官方插件包之一，通过 '/meme' 生成表情包 ✨_
 <summary>使用源码安装</summary>
 在项目的插件目录下，打开命令行，输入以下内容
 ```bash
-git clone https://github.com/AxT-Team/axtbot-plugin-meme
+git clone https://github.com/AxT-Team/AxTBot-PluginStore && cd AxTBot-PluginStore/plugins/axtbot-plugin-meme
 ```
 
 把src中的文件夹拷贝至插件目录下
@@ -65,4 +65,4 @@ UAPI_KEY=uapi-xxxxxxxxxxxxxxxxxxxxxxxx
 使用 `@机器人 /meme` 获取菜单
 
 ## 可选依赖
-- [axtbot-plugin-feedback](https://github.com/AxT-Team/axtbot-plugin-feedback)
+- [axtbot-plugin-feedback](https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-feedback)
