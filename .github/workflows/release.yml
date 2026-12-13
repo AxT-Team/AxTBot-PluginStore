@@ -48,7 +48,12 @@ jobs:
 
       - name: 发布到 PyPI
         working-directory: ${{ steps.tag.outputs.dir }}
-        run: pdm publish
+        run: |
+          pdm publish -v || {
+            echo "::error::pdm publish 失败，PDM debug log："
+            cat "$HOME/.local/state/pdm/log/"*publish*.log 2>/dev/null || true
+            exit 1
+          }
 
       - name: 上传 GitHub Release
         env:
