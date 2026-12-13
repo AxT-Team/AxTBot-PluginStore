@@ -111,8 +111,19 @@ jobs:
             mkdir -p "axtbot/$(dirname "$REL_DIR")"
             cp -r "$PLUGIN_DIR" "axtbot/$REL_DIR"
             cd axtbot
-            python3 -m pip install --quiet -e . 2>&1 | tail -3
-            PKG="${PLUGIN_DIR##*/}" python3 ../.github/scripts/verify_plugin.py 2>&1 | tail -3
+            # 验证脚本通过 sys.path 直接加载框架源码，只需安装框架声明的依赖。
+            # 不执行 pip install -e .：该可编辑安装在校验环境下会失败，
+            # 且旧写法用 tail 截断输出，导致只表现为缺少 sqlmodel。
+            if ! python3 -c 'import subprocess,sys,tomllib; deps=tomllib.load(open("pyproject.toml","rb"))["project"]["dependencies"]; subprocess.check_call([sys.executable,"-m","pip","install","--quiet",*deps])'; then
+              echo "[skip] ${PYPI}: AxTBot 依赖安装失败"
+              jq --arg p "$PYPI" --arg c "$CUR" --arg l "$LATEST" --arg r "AxTBot 依赖安装失败" \
+                '. += [{pypi:$p, current:$c, latest:$l, reason:$r}]' failed.json > tmp_failed.json && mv tmp_failed.json failed.json
+              cd ..
+              rm -rf plugin_repo axtbot meta.json form.json
+              continue
+            fi
+            PKG="${PLUGIN_DIR##*/}" python3 ../.github/scripts/verify_plugin.py > verify_out.txt 2>&1 || true
+            tail -20 verify_out.txt
             cd ..
 
             VERIFY_OK="false"
