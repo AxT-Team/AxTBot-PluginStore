@@ -1,6 +1,6 @@
 [project]
 name = "axtbot-plugin-meme"
-version = "1.0.0"
+version = "1.0.1"
 description = "官方插件包之一，通过 '/meme' 生成表情包"
 authors = [
     {name = "AxT-Team", email = "shanshui@shanshui.site"},

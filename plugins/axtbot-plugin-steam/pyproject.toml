@@ -1,6 +1,6 @@
 [project]
 name = "axtbot-plugin-steam"
-version = "1.0.0"
+version = "1.0.1"
 description = "官方插件包之一，通过`/steam`查询Steam用户信息"
 authors = [
     {name = "AxT-Team", email = "shanshui@shanshui.site"},
