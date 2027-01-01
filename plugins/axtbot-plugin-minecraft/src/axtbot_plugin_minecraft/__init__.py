@@ -23,6 +23,9 @@ __meta__ = PluginMetadata(
 )
 
 
+def _feedback_openid(event):
+    return getattr(event.author, "member_openid", None) or getattr(event.author, "union_openid", None) or getattr(event.author, "id", None)
+
 @on_command("mc")
 async def mc_handler(event: Message):
     raw = event.content.strip()
@@ -92,7 +95,7 @@ async def post_minecraft_image(event: Message, avatar_type: str):
 
     kb = create_feedback(
         message=f"MC皮肤反馈：可能存在问题，ID为：{player_name}",
-        user_openid=event.author.id,
+        user_openid=_feedback_openid(event),
     )
 
     # 直接以 URL 上传（由平台下载转存），避免本地分片上传失败
@@ -173,7 +176,7 @@ async def mcping_handler(event: Message):
         return
     kb = create_feedback(
         message=f"MC服务器查询反馈：{arg}",
-        user_openid=event.author.id,
+        user_openid=_feedback_openid(event),
     )
     await event.reply(
         markdown=Markdown(content=await get_minecraft_info(arg)),

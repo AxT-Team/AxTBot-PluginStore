@@ -1,6 +1,6 @@
 [project]
 name = "axtbot-plugin-feedback"
-version = "1.0.0"
+version = "1.2.0"
 description = "一个统一化的插件报错反馈系统"
 authors = [
     {name = "Shanshui2024", email = "shanshui@shanshui.site"},

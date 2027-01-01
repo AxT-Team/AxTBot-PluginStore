@@ -75,7 +75,7 @@ async def handle_args(command, args, event: Message):
             f.write(content)
         kb = create_feedback(
             message="""meme表情包反馈：可能存在问题，图片如下""",
-            user_openid=event.author.member_openid
+            user_openid=getattr(event.author, "member_openid", None) or getattr(event.author, "union_openid", None) or getattr(event.author, "id", None)
         )
         result = await event.reply(image=f"./data/meme/{args}.png", keyboard=Keyboard(content=kb), quote=False, msg_seq=1)
         msg_idx = result.get("ext_info").get("ref_idx")

@@ -37,7 +37,31 @@ default_kb = {
                 }
             ]
         }
-def create_feedback(message, user_openid):
+def _sanitize(text, limit: int = 200) -> str:
+    if text is None:
+        text = ""
+    text = str(text).strip()
+    text = text.replace("```", "‹‹››").replace("`", "‵")
+    text = " ".join(text.split())
+    if len(text) > limit:
+        text = text[:limit] + "…"
+    return text
+
+
+def create_feedback(message, user_openid=None):
+    feedback_action = {
+        "type": 1,
+        "data": _sanitize(message) or "用户主动反馈",
+        "click_limit": 1,
+    }
+    if user_openid:
+        feedback_action["permission"] = {
+            "type": 0,
+            "specify_user_ids": [user_openid]
+        }
+    else:
+        feedback_action["permission"] = {"type": 2}
+
     default = {
     "rows": [
                 {
@@ -49,17 +73,7 @@ def create_feedback(message, user_openid):
                                 "visited_label": "已反馈",
                                 "style": 3
                             },
-                            "action": {
-                                "type": 1,
-                                "data": message,
-                                "click_limit": 1,
-                                "permission":{
-                                    "type": 0,
-                                    "specify_user_ids": [
-                                        user_openid
-                                    ]
-                                }
-                            }
+                            "action": feedback_action
                         },
                         {
                             "id": "button_2",

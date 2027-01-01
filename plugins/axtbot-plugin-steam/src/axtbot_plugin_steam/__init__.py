@@ -19,6 +19,9 @@ __meta__ = PluginMetadata(
 plugin_config = get_plugin_config(Config, "UAPI_")
 headers = {"Authorization": f"Bearer {plugin_config.key}"}
 
+def _feedback_openid(event):
+    return getattr(event.author, "member_openid", None) or getattr(event.author, "union_openid", None) or getattr(event.author, "id", None)
+
 @on_command("steam")
 async def steam_handler(event: Message):
     msg = event.content.replace("/steam", "").replace(" ", "")
@@ -32,19 +35,21 @@ async def steam_handler(event: Message):
                         await event.reply(markdown=Markdown(content=content), keyboard=Keyboard(content=menu), quote=False)
                     else:
                         result = await response.json()
+                        logger.error(f"Steam插件 >>> 查询失败 HTTP {response.status} | 用户:{event.author.union_openid or event.author.member_openid} | 响应:{result}")
                         content = f"""## AxTBot | Steam查询
 错误：无法查询到对应用户，可能是该用户不存在？
 如果您认为这是错误，可以点击下方反馈按钮进行反馈"""
-                        feed = create_feedback(str(result), event.author.member_openid)
+                        feed = create_feedback(f"Steam查询失败：接口返回 {result}", _feedback_openid(event))
                         await event.reply(markdown=Markdown(content=content), keyboard=Keyboard(content=feed), quote=False)
         except Exception as e:
+            logger.error(f"Steam插件 >>> 查询异常 | 用户:{event.author.union_openid or event.author.member_openid} | {type(e).__name__}: {e}")
             content = f"""## AxTBot | Steam查询
 错误：请求出错，详细信息：
 ```报错
 {e}
 ```
 如果您认为这是错误，可以点击下方反馈按钮进行反馈"""
-            feed = create_feedback(e, event.author.id)
+            feed = create_feedback(f"Steam查询异常：{type(e).__name__}", _feedback_openid(event))
             await event.reply(markdown=Markdown(content=content), keyboard=Keyboard(content=feed), quote=False)
     else:
         content = "## AxTBot | Steam查询" + "\n\n" + \

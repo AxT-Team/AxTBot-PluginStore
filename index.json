@@ -160,9 +160,9 @@
     },
     {
       "name": "报错反馈",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "author": "AxT-Team",
-      "description": "该插件为官方插件包之一，通过hook相关按钮回调实现报错反馈",
+      "description": "官方插件包之一，引导用户前往机器人设置页的「反馈与举报」提交反馈",
       "pypi": "axtbot-plugin-feedback",
       "pypi_url": "https://pypi.org/project/axtbot-plugin-feedback/",
       "official": true,
@@ -172,7 +172,7 @@
       ],
       "homepage": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-feedback",
       "repo": "https://github.com/AxT-Team/AxTBot-PluginStore/tree/main/plugins/axtbot-plugin-feedback",
-      "updated_at": "2026-08-26T14:59:55Z"
+      "updated_at": "2027-01-01T12:43:41Z"
     },
     {
       "name": "表情包生成器",

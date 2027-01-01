@@ -14,7 +14,7 @@ _✨ 一个统一化的插件报错反馈系统 ✨_
 
 ## 介绍
 
-这是一个让报错规范化输出，并让用户反馈触达开发者的插件！
+这是一个统一化的反馈引导插件：用户点击其他插件的反馈按钮后，会被引导至机器人设置页的「反馈与举报」提交问题！
 
 ## 安装方法
 
@@ -43,7 +43,7 @@ _✨ 一个统一化的插件报错反馈系统 ✨_
 <summary>使用源码安装</summary>
 在项目的插件目录下，打开命令行，输入以下内容
 ```bash
-git clone https://github.com/Shanshui2024/axtbot-plugin-feedback
+git clone https://github.com/AxT-Team/AxTBot-PluginStore && cd AxTBot-PluginStore/plugins/axtbot-plugin-feedback
 ```
 
 把src中的文件夹拷贝至插件目录下
@@ -56,10 +56,8 @@ git clone https://github.com/Shanshui2024/axtbot-plugin-feedback
 
 
 ## 配置
-为使用主动推送功能，请打开机器人在指定群聊的主动消息权限，然后在 `.env` 文件中输入
-```bash
-FEEDBACK_GROUP_OPENID="你的群OpenID，建议从日志找"
-```
+
+无需任何配置。本插件不依赖主动推送权限与反馈群。
 
 ## 用法
 对于其他想要加入该功能的插件，可以在发送报错的时候同时发送一个键盘，大概如下：
@@ -77,7 +75,7 @@ FEEDBACK_GROUP_OPENID="你的群OpenID，建议从日志找"
                             },
                             "action": {
                                 "type": 1,
-                                "data": message,
+                                "data": "简短的报错摘要（建议 200 字符以内）",
                                 "click_limit": 1,
                                 "permission":{
                                     "type": 0,
@@ -96,3 +94,17 @@ FEEDBACK_GROUP_OPENID="你的群OpenID，建议从日志找"
 请确保您的反馈按钮ID格式为 `xxxx:feedback`，传回的 `data` 可以是报错信息
 
 这样 就可以被该插件读取并使用啦~
+
+## 工作机制
+
+用户点击反馈按钮后，插件会：
+
+1. **立即应答回调**（`PUT /interactions/{id}`），避免用户端按钮转圈失败、平台停止推送互动
+2. 以互动事件为凭证**被动回复**一条引导消息，告诉用户前往
+   「机器人资料页 → 设置 → 底部 **反馈与举报**」提交问题与截图
+3. 在日志中记录：功能名（按钮 ID 前缀）、用户/群 OpenID、按钮携带的摘要（可在 AxTBot 日志中搜索 `反馈插件`）
+
+- 群聊场景优先发送 Markdown 引导卡片，失败时自动**降级为纯文本**；私聊场景发送纯文本
+- 按钮反馈数据仅供日志留底，不做转发；完整报错堆栈请由各插件通过 `logger` 留底
+
+> 注意：按钮 `data` 只适合放简短摘要（会被日志记录），插件本身的报错详情请写入日志，方便通过反馈时间点对齐定位。
